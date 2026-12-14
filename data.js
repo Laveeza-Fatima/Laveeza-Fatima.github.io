@@ -223,8 +223,7 @@ window.PORTFOLIO = {
       role: "Design & build",
       client: "Solo project",
       stack: ["ROS 2", "rosbridge", "n8n", "Gemini 2.5 Flash", "Python", "WSL2", "Cloudflare Tunnel"],
-      colors: ["#00c2a8", "#9fffe0"],
-      pattern: "grid",
+      image: "media/robot-agent-demo-poster.jpg",
       summary:
         "Natural-language control of a ROS 2 robot. Tell it “draw a square” and an LLM agent plans the moves, drives TurtleSim and checks its own work after every step.",
       overview:
@@ -249,6 +248,9 @@ window.PORTFOLIO = {
         "Verifies every step instead of trusting the plan",
         "Safety validator between the LLM and the robot",
         "Runs locally on WSL2, reachable through a Cloudflare Tunnel",
+      ],
+      gallery: [
+        { type: "video", src: "media/robot-agent-demo.mp4", poster: "media/robot-agent-demo-poster.jpg", caption: "Demo: the n8n agent reads the pose, moves the turtle in TurtleSim and verifies each step" },
       ],
       links: [],
     },
