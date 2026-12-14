@@ -223,7 +223,8 @@ window.PORTFOLIO = {
       role: "Design & build",
       client: "Solo project",
       stack: ["ROS 2", "rosbridge", "n8n", "Gemini 2.5 Flash", "Python", "WSL2", "Cloudflare Tunnel"],
-      image: "media/robot-agent-demo-poster.jpg",
+      image: "media/robot-agent-demo-poster.jpg",   // used in the project list
+      interactive: "robot-sim",                       // project page shows the playable TurtleSim demo (robot-sim.js)
       summary:
         "Natural-language control of a ROS 2 robot. Tell it “draw a square” and an LLM agent plans the moves, drives TurtleSim and checks its own work after every step.",
       overview:

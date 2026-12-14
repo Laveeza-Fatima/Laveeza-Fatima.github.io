@@ -314,7 +314,10 @@
     $("#caseKicker").innerHTML = `<span>${pad2(i + 1)} / ${pad2(D.projects.length)}</span><span>${esc(p.category)}</span>`;
     $("#caseTitle").textContent = p.title;
     $("#caseSummary").textContent = p.summary;
-    $("#caseCover").innerHTML = cover(p);
+    const coverEl = $("#caseCover");
+    coverEl.classList.remove("is-interactive");
+    if (p.interactive === "robot-sim" && window.RobotSim) window.RobotSim.mount(coverEl);
+    else coverEl.innerHTML = cover(p);
     $("#caseMeta").innerHTML = [
       ["Role", p.role], ["When", p.year], ["Context", p.client], ["Stack", (p.stack || []).join(", ")],
     ].map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join("");

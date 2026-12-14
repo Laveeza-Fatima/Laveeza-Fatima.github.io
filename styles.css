@@ -741,3 +741,65 @@ body.menu-open .menu-links a:nth-child(4) { transition-delay: 0.4s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* ==========================================================================
+   Interactive cover: LLM Robot Agent playground (robot-sim.js)
+   ========================================================================== */
+.case-cover.is-interactive { aspect-ratio: auto; overflow: visible; }
+.rsim {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(14px, 2vw, 24px);
+  padding: clamp(14px, 2vw, 24px); border-radius: var(--radius);
+  background: var(--bg-2); border: 1px solid var(--line);
+}
+.rsim-stage { position: relative; border-radius: 12px; overflow: hidden; background: #4556ff; box-shadow: 0 30px 60px -30px rgba(69, 86, 255, 0.55); align-self: start; }
+.rsim-titlebar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #eceae4; color: #121211; font-size: 11px; }
+.rsim-dots { display: flex; gap: 6px; }
+.rsim-dots i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid #8b8a85; }
+.rsim-canvas { display: block; width: 100%; aspect-ratio: 1; }
+.rsim-pose { position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; font-size: 11px; color: #fff; background: rgba(10, 10, 11, 0.45); white-space: pre; }
+.rsim-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rsim-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rsim-label { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.rsim-note { color: var(--muted); font-size: 11px; }
+.rsim-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rsim-chip {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-3);
+  color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.rsim-chip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.rsim-chip:disabled, .rsim-send:disabled, .rsim-reset:disabled { opacity: 0.45; cursor: progress; }
+.rsim-log {
+  list-style: none; margin: 0; padding: 14px; flex: 1; min-height: 220px; max-height: 340px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.5; text-transform: none; letter-spacing: 0; overscroll-behavior: contain;
+}
+.rsim-log li { padding: 0; border: 0; display: block; font-size: inherit; }
+.rsim-log li::before { content: none; }
+.rsim-log b { font-weight: 500; color: var(--fg); }
+.rsim-who { display: inline-block; min-width: 52px; margin-right: 8px; color: var(--muted); text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.06em; }
+.rsim-user { color: var(--fg); }
+.rsim-agent { color: color-mix(in srgb, var(--fg) 85%, transparent); }
+.rsim-tool { color: var(--muted); padding-left: 60px !important; }
+.rsim-tick { color: #3ccf7a; }
+.rsim-ok { color: #3ccf7a; }
+.rsim-err { color: var(--accent); }
+.rsim-typing { display: inline-flex; gap: 4px; vertical-align: middle; }
+.rsim-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: rsim-dot 1s infinite ease-in-out; }
+.rsim-typing i:nth-child(2) { animation-delay: 0.15s; }
+.rsim-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes rsim-dot { 0%, 100% { opacity: 0.25; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+.rsim-form { display: flex; gap: 8px; }
+.rsim-input {
+  flex: 1; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); font: inherit; font-size: 15px;
+}
+.rsim-input:focus { outline: none; border-color: var(--accent); }
+.rsim-send { width: 46px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 18px; cursor: pointer; }
+.rsim-reset { padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font-size: 12px; cursor: pointer; }
+.rsim-reset:hover:not(:disabled) { border-color: var(--fg); }
+@media (max-width: 900px) {
+  .rsim { grid-template-columns: 1fr; }
+  .rsim-stage { max-width: 520px; width: 100%; justify-self: center; }
+  .rsim-log { min-height: 160px; max-height: 240px; }
+  .rsim-tool { padding-left: 0 !important; }
+}

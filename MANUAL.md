@@ -17,6 +17,7 @@ on your computer, then publish. The live site updates about 1–2 minutes after 
 | `index.html`    | Page structure (menu, sections, headings)      | Rarely                                  |
 | `styles.css`    | Colours, fonts, spacing, layout                | Rarely (colours are at the top)         |
 | `script.js`     | Animations and behaviour                       | No                                      |
+| `robot-sim.js`  | The playable robot demo on the LLM Robot Agent page | No                                 |
 | `preview.bat`   | Double-click to preview the site on your laptop | Just use it                             |
 | `publish.bat`   | Double-click to put your changes live          | Just use it                             |
 | `.nojekyll`     | Hidden file that tells GitHub to serve the site as-is | Never delete it                   |
@@ -191,6 +192,8 @@ Notes:
 - **No cover image?** Delete the `image:` line and add these instead to get generated art:
   `colors: ["#ff5a1f", "#ffb347"], pattern: "waves",`
   (patterns: `orbs`, `rings`, `grid`, `waves`, `bars`).
+- **Interactive cover:** the LLM Robot Agent uses `interactive: "robot-sim",` so its project page shows a playable
+  TurtleSim demo (code in `robot-sim.js`) instead of the cover picture. Delete that line to show the picture again.
 - `primary: true` makes a link the orange button. Use it on one link only.
 - Advanced blocks you'll see on the booking agent, **copy them from there if needed**:
   `results` (before → after images row) and `journey` (Version 1 → Version 2 cards).
@@ -257,7 +260,7 @@ Change the hex code (e.g. `#7b5cff` for purple), save, and preview.
 | Problem | Fix |
 |---|---|
 | **Site is blank / stuck on the 100% loader** after an edit | A typo in `data.js`. Open the preview, press **F12** → **Console** tab. The red error names the line number. Usually a missing `,` `"` `}` or `]` just before that line. In VS Code, the broken spot is underlined red. |
-| **I don't see my change** | Press **Ctrl+F5**. Still old? Open `index.html`, find `?v=5` (3 places) and change them all to `?v=6` (next time `?v=7`, and so on). This forces every visitor's browser to load the new files. |
+| **I don't see my change** | Press **Ctrl+F5**. Still old? Open `index.html`, find `?v=11` (4 places) and change them all to `?v=12` (next time `?v=7`, and so on). This forces every visitor's browser to load the new files. |
 | **Image/video doesn't show** | Check the file name matches exactly (case, dashes, `.jpg` vs `.jpeg`) and that it's inside `media/`. |
 | **`publish.bat` shows an error** | Read the message. "rejected" means GitHub has newer changes: run `publish.bat` again (it pulls first). "Authentication failed" means sign in again in the pop-up. |
 | **Preview window closes instantly** | Python isn't found. Reinstall Python from python.org and tick **"Add Python to PATH"**. |
