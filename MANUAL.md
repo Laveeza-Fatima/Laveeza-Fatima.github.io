@@ -91,6 +91,9 @@ portrait: "media/portrait.jpg",                     // your photo in the About s
 **"Download CV" buttons** (About section + Contact section): they open `Laveeza_Fatima_CV.pdf` in this folder.
 - **To update your CV:** replace `Laveeza_Fatima_CV.pdf` with the new PDF (same file name), then publish.
   (Your CV source lives in `Documents\Laveeza-CV`: edit `cv.html` and run `python build_pdf.py`, or edit the `.tex` in Overleaf.)
+  The current PDF (with the Road Scene Reporter project) was rebuilt from `cv-source/build_cv.py` in this folder:
+  edit the text there and run `pip install reportlab` then `python cv-source/build_cv.py`. If you keep using your
+  `Documents\Laveeza-CV` source instead, add the Road Scene Reporter entry there too so the two don't drift apart.
 - To use a different file name or a Google Drive link instead, change `resume: "…",` in `data.js`.
 - To hide both buttons, set `resume: "",`.
 

@@ -19,14 +19,14 @@ window.PORTFOLIO = {
   hero: {
     lines: ["Circuits, code", "& *AI agents*", "that do real work."],
     intro:
-      "Third-year Electrical Engineering student at NUST SEECS and Co-Founder & Technical Lead at Verafo. I build LLM agents, retrieval-augmented (RAG) systems and ML risk models, with hands-on work in agent-robot integration (ROS 2) and digital verification.",
+      "Third-year Electrical Engineering student at NUST SEECS and Co-Founder & Technical Lead at Verafo. I build LLM agents, retrieval-augmented (RAG) systems and ML risk models, with hands-on work in agent-robot integration (ROS 2), camera-LiDAR perception and digital verification.",
   },
 
   about: {
     lead:
       "I'm a third-year Electrical Engineering student at *NUST SEECS*, co-founder and technical lead of *Verafo*, and a builder of AI systems that real businesses use. My work runs from *LLM agents* and *retrieval systems* to ML risk models, *ROS 2 robotics* and digital chip verification.",
     body:
-      "This summer I verified digital designs at the NUST Chip Design Centre with SystemVerilog, UVM and Cadence Xcelium. Lately I've reimplemented a multi-agent medical diagnosis paper and connected an LLM agent to a ROS 2 robot. I like problems where hardware, software and people meet. Whether it's a checkout that shouldn't offer Cash on Delivery to a risky buyer, or a salon that keeps missing bookings after midnight, I start from the real-world pain, then design the system, wire it up and test it until it holds.",
+      "This summer I verified digital designs at the NUST Chip Design Centre with SystemVerilog, UVM and Cadence Xcelium. Lately I've reimplemented a multi-agent medical diagnosis paper, connected an LLM agent to a ROS 2 robot and built a camera + LiDAR safety agent on real self-driving data. I like problems where hardware, software and people meet. Whether it's a checkout that shouldn't offer Cash on Delivery to a risky buyer, or a salon that keeps missing bookings after midnight, I start from the real-world pain, then design the system, wire it up and test it until it holds.",
     stats: [
       { value: 2, suffix: " days", label: "To start filling a Belgian salon's empty calendar" },
       { value: 18, suffix: "%", label: "Fewer returns for a brand by Verafo in 30 days" },
@@ -36,7 +36,7 @@ window.PORTFOLIO = {
   },
 
   skills: [
-    "LLM Agents", "RAG", "Python", "ROS 2", "n8n", "Gradient-Boosted Trees", "pgvector", "SHAP", "SystemVerilog", "UVM",
+    "LLM Agents", "RAG", "Python", "ROS 2", "YOLOv8", "LiDAR Fusion", "n8n", "Gradient-Boosted Trees", "pgvector", "SHAP", "SystemVerilog", "UVM",
     "Shopify Functions", "Remix", "TypeScript", "Supabase", "Prompt Engineering", "Arduino", "Embedded C", "Power Electronics", "AutoCAD",
   ],
 
@@ -179,6 +179,47 @@ window.PORTFOLIO = {
         { type: "image", src: "media/booking-drive.jpg", caption: "Payment proofs saved automatically" },
       ],
       links: [],
+    },
+    {
+      slug: "road-scene-reporter",
+      title: "Road Scene Reporter",
+      category: "AI & Software",
+      year: "2026",
+      role: "Design, build & evaluation",
+      client: "Solo project · real self-driving data (Argoverse 2)",
+      stack: ["Python", "YOLOv8", "LiDAR", "Gemini function calling", "NumPy", "Streamlit", "Argoverse 2"],
+      image: "media/road-scene-cover.jpg",
+      summary:
+        "A multimodal safety agent for a self-driving car. Camera and LiDAR write one event log, and an LLM agent decides whether the car should alert about a pedestrian or cyclist, scored against human 3D labels.",
+      overview:
+        "A front camera running YOLOv8 and a roof LiDAR both write timestamped events into one log. A Gemini function-calling agent answers “Was any pedestrian or cyclist in or near the car's path?” using only tools that return facts (positions, times, measured or estimated), never the answer, so it has to apply the alert policy itself. I ran it as a controlled experiment on real Argoverse 2 drives: the same agent with vision only versus vision + LiDAR, with ground truth from human 3D labels.",
+      challenge:
+        "A camera knows what a person is but not how far away they are: from box height alone, distance can be off by many metres. Adding LiDAR should fix that, but on my dev set it first made things worse. For a small, far-away person, the box also covers the car in front of them, so the LiDAR points I picked were the car's.",
+      solution:
+        "I project the LiDAR sweep into the image, split the points inside each box into depth clusters, and keep the cluster that agrees with the camera's rough distance (gating). If nothing agrees, LiDAR isn't trusted for that box. Every design choice was made on a 20-recording dev set; the 40-recording test set was run once, at the end, and I went through every remaining error by hand.",
+      highlights: [
+        { value: "0.14 m", label: "Median position error with LiDAR (camera only: 1.69 m)" },
+        { value: "30%", label: "Fewer missed alert moments than vision only" },
+        { value: "91%", label: "People placed within 1 m of the human label (camera: 36%)" },
+        { value: "40", label: "Held-out test drives, scored once against human 3D labels" },
+      ],
+      flow: [
+        "YOLOv8 finds people in the camera",
+        "LiDAR points are matched to each box",
+        "Both write one event log",
+        "LLM agent queries it with tools",
+        "Alert level + report, scored against human labels",
+      ],
+      outcomes: [
+        "Per moment: accuracy 84% → 88%, alert recall 75% → 85% when LiDAR is added",
+        "Whole drives tie at 32/40: LiDAR fixed two and broke two, each explained in the write-up",
+        "Rule-based baseline separates perception errors from the LLM's reasoning",
+        "Interactive Streamlit page: camera frame, bird's-eye view and the agent's answer",
+      ],
+      gallery: [
+        { type: "image", src: "media/road-scene-app.jpg", caption: "The app: YOLO boxes with camera vs LiDAR distance, a bird's-eye view against the human label, and the agent's verdict. Cover: LiDAR points coloured by distance, boxes by alert level. Data: Argoverse 2 (CC BY-NC-SA 4.0)" },
+      ],
+      links: [{ label: "View on GitHub", url: "https://github.com/Laveeza-Fatima/road-scene-reporter", primary: true }],
     },
     {
       slug: "multidx",
